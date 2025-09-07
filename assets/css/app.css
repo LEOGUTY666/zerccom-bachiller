@@ -1,0 +1,260 @@
+:root{
+  --bg1:#0f172a;
+  --bg2:#1e293b;
+  --brand:#0ea5e9;
+  --accent:#38bdf8;
+  --glass:rgba(255,255,255,.08);
+  --blur:blur(12px);
+  --radius:16px;
+  --shadow:0 10px 30px rgba(0,0,0,.25);
+  --t:.25s ease;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:#e5e7eb;
+  background:linear-gradient(120deg,var(--bg1),var(--bg2));
+  font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+}
+
+/* Sidebar */
+.sidebar{
+  position:fixed;
+  top:0; left:0;
+  width:260px; height:100vh;
+  padding:24px;
+  background:var(--glass);
+  backdrop-filter:var(--blur);
+  border-right:1px solid #ffffff14;
+  box-shadow:var(--shadow);
+}
+.brand{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding-bottom:14px;
+  margin-bottom:18px;
+  border-bottom:1px solid #ffffff14;
+}
+.brand img{ height:32px }
+.sidebar nav a{
+  display:block;
+  padding:10px 12px;
+  margin:6px 0;
+  color:#cbd5e1;
+  text-decoration:none;
+  border-radius:12px;
+  transition:var(--t);
+}
+.sidebar nav a:hover{
+  background:#0ea5e922;
+  color:#e2e8f0;
+  transform:translateX(3px);
+}
+
+/* Main */
+.main{ margin-left:260px; padding:28px }
+
+/* Card */
+.card{
+  background:var(--glass);
+  backdrop-filter:var(--blur);
+  border:1px solid #ffffff14;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:20px;
+}
+
+/* Login */
+.login-wrap{
+  display:grid;
+  place-items:center;
+  height:100vh;
+}
+.login-wrap .card{
+  width:min(360px,92vw);
+}
+
+/* Button */
+.btn{
+  display:inline-block;
+  padding:10px 14px;
+  border:0;
+  border-radius:12px;
+  cursor:pointer;
+}
+.btn-primary{
+  color:#052537;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+}
+
+/* Bubble */
+.logo-bubble{
+  position:fixed;
+  right:28px; bottom:28px;
+  width:70px; height:70px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#ffffff55,#0ea5e980);
+  box-shadow:var(--shadow);
+  animation:floaty 5s ease-in-out infinite;
+}
+@keyframes floaty{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+  100%{transform:translateY(0)}
+}
+
+/* ====== Controles con estilo glass ====== */
+input, select, textarea, button, .btn {
+  font: inherit;
+}
+
+input, select, textarea{
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #ffffff22;
+  background: var(--glass);
+  color: #e5e7eb;
+  outline: none;
+  transition: var(--t), box-shadow var(--t), border-color var(--t);
+  backdrop-filter: var(--blur);
+  box-shadow: inset 0 1px 0 #ffffff10;
+}
+input::placeholder, textarea::placeholder{ color:#94a3b8; }
+input:focus, select:focus, textarea:focus{
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #0ea5e922, var(--shadow);
+}
+select{
+  background-image: linear-gradient(180deg,transparent 60%,#ffffff14 60%), 
+                    radial-gradient(circle at right 12px center,#e5e7eb 2px,transparent 3px);
+  background-repeat: no-repeat;
+  background-position: right 10px top 0, right 12px center;
+  background-size: 100% 100%, 8px 8px;
+  padding-right: 32px;
+}
+input[type="date"]{
+  color-scheme: dark;
+}
+/* Tablas mejoradas */
+.table{
+  width:100%; border-collapse:separate; border-spacing:0;
+  overflow:hidden; border-radius: 14px; border:1px solid #ffffff14;
+  background: var(--glass); backdrop-filter: var(--blur);
+}
+.table thead th{
+  text-align:left; padding:12px; font-weight:600; color:#cbd5e1;
+  background:#0b1222AA;
+}
+.table tbody td{ padding:12px; border-top:1px solid #ffffff10; }
+.table tr:hover td{ background:#0ea5e90f; }
+
+
+/* ===== Modal (centrado absoluto) ===== */
+.modal.hidden{ display:none; }
+.modal{
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.modal-backdrop{
+  position: fixed;         /* también fixed para cubrir toda la pantalla */
+  inset: 0;
+  background:#0b1222cc;
+  backdrop-filter: blur(4px);
+}
+
+/* La tarjeta queda EXACTAMENTE al centro, sin depender de grid/flex */
+.modal-card{
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* centro perfecto */
+  width: min(520px, 92vw);
+  max-height: calc(100vh - 64px);
+  overflow: auto;
+
+  margin: 0;
+  padding:16px;
+  border-radius:16px;
+  background:var(--glass);
+  border:1px solid #ffffff22;
+  box-shadow: var(--shadow);
+
+  /* animación suave */
+  opacity: 0;
+  animation: modalIn .2s ease forwards;
+}
+
+.modal-card h4{ margin:0 0 8px; }
+.modal-card label{ display:block; margin-top:8px; font-size:0.95rem; color:#cbd5e1; }
+.modal-actions{ display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+
+@keyframes modalIn{
+  to{ opacity:1; }
+}
+
+/* ==== Select / Option dark & glass ==== */
+select{
+  --sel-bg:#0b1222;            /* fondo del popup */
+  --sel-hover:#0ea5e91a;       /* hover de opción */
+  --sel-checked:#0ea5e933;     /* opción seleccionada */
+  --sel-text:#e5e7eb;
+  --sel-muted:#94a3b8;
+
+  color:var(--sel-text);
+  background:var(--glass);
+  border:1px solid #ffffff22;
+  border-radius:12px;
+  padding-right:32px;          /* espacio para la flechita */
+}
+
+/* Opciones (muchos navegadores ya respetan estos estilos) */
+select option{
+  background:var(--sel-bg);
+  color:var(--sel-text);
+}
+select option:hover{
+  background:var(--sel-hover);
+}
+select option:checked{
+  background:var(--sel-checked);
+}
+select option:disabled{
+  color:var(--sel-muted);
+}
+
+/* Grupos de opciones */
+select optgroup{
+  color:var(--sel-muted);
+  background:var(--sel-bg);
+  font-weight:600;
+}
+
+/* Flechita personalizada (ya tienes base, reforzamos contraste) */
+select{
+  background-image:
+    linear-gradient(180deg,transparent 60%,#ffffff14 60%),
+    radial-gradient(circle at right 12px center,#e5e7eb 2px,transparent 3px);
+  background-repeat:no-repeat;
+  background-position:right 10px top 0, right 12px center;
+  background-size:100% 100%, 8px 8px;
+}
+
+/* Foco bonito */
+select:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px #0ea5e922, var(--shadow);
+}
+
+/* Scrollbar (Chromium/WebKit) para listas largas */
+select::-webkit-scrollbar{ width:10px; }
+select::-webkit-scrollbar-thumb{
+  background:#334155; border-radius:8px; border:2px solid transparent;
+}
+select::-webkit-scrollbar-track{ background:transparent; }
